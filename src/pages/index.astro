@@ -1,0 +1,62 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout>
+	<main>
+		<!-- <button id="like_knap">❤️‍🔥 LIKE <span id="likes"></span></button>-->
+		<section></section>
+	</main>
+</Layout>
+
+<style>
+	main {
+		width: 100vw;
+		height: 100vw;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+	:global(.button) {
+		background-color: black;
+		color: white;
+		padding: 0.5rem 2rem 0.5rem 1.5rem;
+		border-radius: 20px;
+		border-style: none;
+	}
+</style>
+<script>
+	const likeButton = () => {
+		const section = document.querySelector("section");
+
+		/*const knap = document.querySelector("#like_knap");
+		const likeSpan = document.querySelector("#likes");
+		let likeCount = 0;*/
+
+		const knap = document.createElement("button");
+		knap.classList.add("button");
+
+		const likeSpan = document.createElement("span");
+		likeSpan.textContent = " ";
+
+		knap.innerHTML = `❤️‍🔥 LIKE `;
+		knap.appendChild(likeSpan);
+
+		section.appendChild(knap);
+
+		let likeCount = 0;
+		knap.addEventListener("click", function () {
+			likeCount++;
+			likeSpan.textContent = likeCount;
+
+			if (likeCount === 1) {
+				knap.textContent = "❤️‍🔥 LIKE " + likeCount;
+			} else if (likeCount > 1) {
+				knap.textContent = "❤️‍🔥 LIKES " + likeCount;
+			}
+		});
+	};
+	likeButton();
+	likeButton();
+	likeButton();
+</script>
